@@ -1,0 +1,51 @@
+name: Build iOS app
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm install
+
+      - name: Create iOS project
+        run: npm run ios:prepare
+
+      # Unsigned build: install on your own iPhone with Sideloadly / AltStore using your Apple ID.
+      - name: Build unsigned IPA
+        run: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive | tail -40
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP" && zip -qry DoctorPragya-iOS-unsigned.ipa Payload
+          mv DoctorPragya-iOS-unsigned.ipa "$GITHUB_WORKSPACE/"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: doctor-pragya-ios
+          path: DoctorPragya-iOS-unsigned.ipa
+
+      - name: Publish IPA as a direct download link
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-ios
+          name: Doctor Pragya iPhone app (unsigned IPA)
+          body: "Sideloadly ya AltStore se apne Apple ID ke saath iPhone me install karein. App Store / TestFlight ke liye Apple Developer account chahiye."
+          make_latest: false
+          files: DoctorPragya-iOS-unsigned.ipa
