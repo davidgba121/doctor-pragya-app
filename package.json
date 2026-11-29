@@ -1,10 +1,10 @@
 {
   "name": "doctor-pragya-app",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Doctor Pragya \u2014 pregnancy care companion (Android / iOS app shell)",
   "scripts": {
-    "web:prepare": "node -e \"require('fs').copyFileSync('node_modules/@capacitor/core/dist/capacitor.js','www/capacitor.js')\" && node scripts/fetch-sound.js",
+    "web:prepare": "node -e \"require('fs').copyFileSync('node_modules/@capacitor/core/dist/capacitor.js','www/capacitor.js')\" && node scripts/fetch-sound.js && node scripts/fetch-icon.js",
     "android:prepare": "npm run web:prepare && npx cap add android && npx capacitor-assets generate --android && node scripts/patch-android.js && npx cap sync android",
     "ios:prepare": "npm run web:prepare && npx cap add ios && npx capacitor-assets generate --ios && node scripts/patch-ios.js && npx cap sync ios"
   },

@@ -69,3 +69,7 @@ iOS app me reminders phone par hi schedule hote hain. iOS ek time par **64** pen
 ## Site badli ya settings badli?
 - **Voice / AI provider badla?** App har baar khulne par site se latest settings le leti hai. Rebuild nahi chahiye.
 - **Plugin update hua (naya design/feature)?** WordPress admin → Doctor Pragya → **Download app project** dobara karo → GitHub par files replace karo → naya APK.
+
+## v1.3 — Login, categories, logo
+- App pehli baar khulte hi **mobile number + password** se account banwata hai (site par plugin v1.3.0 hona zaroori). Details: WP Admin → Doctor Pragya → **Members**.
+- Admin me jo **logo** set hai, build ke time `scripts/fetch-icon.js` usi se app icon banata hai — logo badla to Actions me dobara build chalayein.

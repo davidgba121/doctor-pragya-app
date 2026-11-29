@@ -5,12 +5,13 @@ window.DP_CONFIG = {
   "site": "https://doctor.unzaptech.com/",
   "assets": "assets/",
   "brand": "Doctor Pragya",
-  "tagline": "Aapki pregnancy ki har din ki saathi",
+  "tagline": "Aapki sehat ki har din ki saathi",
   "emergency": "108",
   "mother": "102",
   "strict": 3,
   "native": true,
   "ai": true,
   "tts": "sarvam",
-  "version": "1.2.0"
+  "requireLogin": true,
+  "version": "1.3.0"
 };
