@@ -43,6 +43,12 @@ Settings → Apps → Doctor Pragya → Battery → **No restrictions**, aur **A
 Safari me `https://<aapki-site>/doctor-pragya/` kholo → **Share → Add to Home Screen** → Home Screen wali app kholo → notifications allow.
 iOS 16.4+ par background reminders (push) chalte hain. Ye website ke server se aate hain, isliye admin me cron set hona zaroori hai.
 
+### Option A2: Asli iPhone app, free (apne phone ke liye)
+Repo me push karte hi **"Build iOS app"** GitHub Mac par khud chalta hai aur `DoctorPragya-iOS-unsigned.ipa` banata hai (Releases → latest-ios).
+Windows/Mac par **Sideloadly** (sideloadly.io) install karo → iPhone USB se jodo → IPA daalo → apna Apple ID → Start.
+iPhone: Settings → General → VPN & Device Management → apne Apple ID ko **Trust** · Settings → Privacy & Security → **Developer Mode ON**.
+Free Apple ID wali app **7 din** chalti hai, phir Sideloadly se dobara install (data bacha rehta hai).
+
 ### Option B: App Store app (same project)
 Jo chahiye:
 1. **Apple Developer account**: $99 per saal.
