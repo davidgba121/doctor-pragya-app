@@ -1,0 +1,22 @@
+{
+  "appId": "com.unzaptech.doctorpragya",
+  "appName": "Doctor Pragya",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#EE6FA6",
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "banner",
+        "list"
+      ]
+    },
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}
